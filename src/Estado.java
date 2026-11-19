@@ -1,3 +1,17 @@
+/**
+ * State of the 4x4 Loopover puzzle: representation, constructors, and actions.
+ *
+ * DO NOT SUBMIT THIS FILE. This is the file you developed for Task 1.
+ *
+ * Copy your State.java file from Task 1 here (including constructors, ficha(),
+ * aplicar(), sucesores(), accionComoTexto(), accionDesde(), esResuelto(),
+ * equals(), hashCode(), and toString()) and delete this notice. The Task 1
+ * assignment instructions contain the full specification for each method.
+ *
+ * As long as it remains in this state, the project will NOT compile, as the
+ * other classes in the skeleton code depend on it.
+ */
+
 import java.util.ArrayList;
 import java.util.List;
 

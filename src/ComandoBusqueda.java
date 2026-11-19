@@ -1,5 +1,5 @@
 import java.util.concurrent.Callable;
-import java.util.function.ToIntFunction;
+import java.util.function.LongToIntFunction;
 
 import picocli.CommandLine;
 import picocli.CommandLine.Command;
@@ -7,10 +7,17 @@ import picocli.CommandLine.Option;
 
 @Command(
         name = "solve",
-        description = "Resuelve un estado del puzzle Loopover mediante búsqueda y muestra la secuencia de acciones.",
-        mixinStandardHelpOptions = true
+        description = "Resuelve un estado del puzzle Loopover mediante búsqueda y muestra la secuencia de acciones."
 )
 public class ComandoBusqueda implements Callable<Integer> {
+
+    // We do not use mixinStandardHelpOptions: it would add -h/--help, but -h is already
+// taken by the heuristic. Consequently, picocli would discard the entire mixin,
+// leaving 'solve' without any help options (neither --help nor -V). Instead,
+// --help is declared manually to preserve -h for the heuristic.
+    @Option(names = "--help", usageHelp = true,
+            description = "Muestra esta ayuda y sale.")
+    private boolean ayuda;
 
     @Option(names = "-s", required = true, description = "Estado como secuencia de 32 digitos.")
     private String estado;
@@ -25,7 +32,7 @@ public class ComandoBusqueda implements Callable<Integer> {
     @Option(names = {"-c", "--capacidad"}, description = "Numero maximo de nodos del arbol en memoria (SMA*). Obligatorio para A_ESTRELLA_ACOTADA.")
     private Integer capacidad;
     @Option(names = {"-h", "--heuristica"},
-            description = "Heurística para A_ESTRELLA: MANHATTAN (toroidal, por defecto), CERO, PARES_8, IMPARES_8, PBD_8 (maximo de pares e impares), PBD_8_SUMA (admisible falso, no garantiza óptimo), MANHATTAN_ADMISIBLE o PERMUTACIONES. Con CERO la búsqueda explora en anchura; usa -m o -c para limitarla.")
+            description = "Heurística para A_ESTRELLA: MANHATTAN (toroidal, por defecto, no admisible), CERO, MANHATTAN_ADMISIBLE, PARES_8, IMPARES_8 y PBD_8 (admisibles), PBD_8_SUMA (no admisible) y PERMUTACIONES (no admisible: su componente de orden puede sobreestimar, no garantiza óptimo). Con CERO la búsqueda explora en anchura; usa -m o -c para limitarla.")
     private Heuristica elegida = Heuristica.MANHATTAN;
 
     @Option(names = {"-m", "--max-visitados"},
@@ -61,14 +68,22 @@ public class ComandoBusqueda implements Callable<Integer> {
         }
 
         Busqueda busqueda;
+        int maxNodosArbol = capacidad != null ? capacidad : 10_000_000;
         try {
+            // Capacity constrains the tree in any strategy (the frontier always
+            // receives it), so a non-positive value is rejected here, rather
+            // than as an uncaught exception from within the search.
+            if (capacidad != null && capacidad < 1) {
+                throw new IllegalArgumentException(
+                        "El maximo de nodos del arbol (-c) debe ser >= 1: " + capacidad);
+            }
             if (estrategia == Busqueda.Estrategia.A_ESTRELLA_ACOTADA && capacidad == null) {
                 throw new IllegalArgumentException(
                         "A* acotada requiere indicar el maximo de nodos del arbol con -c");
             }
-            ToIntFunction<Estado> heuristica = resolverHeuristica(elegida);
+            LongToIntFunction heuristica = resolverHeuristica(elegida);
             busqueda = new Busqueda(actual, estrategia, profundidadMaxima,
-                    capacidad != null ? capacidad : 10_000_000, heuristica, maxVisitados);
+                    maxNodosArbol, heuristica, maxVisitados);
         } catch (IllegalArgumentException | java.io.IOException e) {
             System.err.println("Error de configuración: " + e.getMessage());
             return 1;
@@ -81,9 +96,34 @@ public class ComandoBusqueda implements Callable<Integer> {
                         + maxVisitados + " estados visitados. "
                         + "El espacio de estados 4x4 es enorme; reduce el problema, "
                         + "limita los nodos del arbol con -c o sube -m.");
-            } else {
+            } else if (busqueda.limiteReexpansionesAlcanzado()) {
+                System.err.println("Búsqueda acotada detenida: tras "
+                        + busqueda.nodosExpandidos() + " nodos expandidos seguía "
+                        + "reconstruyendo hijos podados sin encontrar solución. "
+                        + "La memoria indicada con -c no basta para reconstruir los hijos "
+                        + "expulsados; sube -c o reduce la profundidad.");
+            } else if (busqueda.arbolLleno()) {
+                // El arbol llego a su tope: la frontera no se agoto por -p, sino por
+                // falta de memoria para retener las ramas necesarias.
+                StringBuilder aviso = new StringBuilder("Búsqueda acotada sin solución: "
+                        + "el árbol llegó a su tope de " + maxNodosArbol + " nodos y la "
+                        + "frontera acabó agotándose, así que esa memoria no basta para "
+                        + "retener un camino hasta la solución.");
+                if (busqueda.profundidadAlcanzada()) {
+                    aviso.append(" Además se alcanzó la profundidad máxima ")
+                            .append(profundidadMaxima).append('.');
+                }
+                aviso.append(" Sube -c");
+                if (busqueda.profundidadAlcanzada()) {
+                    aviso.append(" o baja -p");
+                }
+                aviso.append(", y prueba una heurística más informativa.");
+                System.err.println(aviso);
+            } else if (busqueda.profundidadAlcanzada()) {
                 System.err.println("No se encontró solución dentro del límite de profundidad "
                         + profundidadMaxima + ".");
+            } else {
+                System.err.println("La búsqueda agotó la frontera sin encontrar solución.");
             }
             return 1;
         }
@@ -99,13 +139,13 @@ public class ComandoBusqueda implements Callable<Integer> {
         return CommandLine.ExitCode.OK;
     }
 
-    private static ToIntFunction<Estado> resolverHeuristica(Heuristica elegida)
+    private static LongToIntFunction resolverHeuristica(Heuristica elegida)
             throws java.io.IOException {
         switch (elegida) {
             case MANHATTAN:
                 return Heuristicas::heuristicaManhattanToroidal;
             case CERO:
-                return estado -> 0;
+                return bitboard -> 0;
             case MANHATTAN_ADMISIBLE:
                 return Heuristicas::heuristicaManhattanAdmisible;
             case PERMUTACIONES:

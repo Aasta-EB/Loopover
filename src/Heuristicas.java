@@ -1,10 +1,108 @@
-/** Heuristicas basadas en geometria toroidal. TODO: implementar en Tarea 3. */
+/**
+ * Admissible heuristics for the 4x4 Loopover puzzle based on toroidal geometry.
+ *
+ * TODO Task 3: Implement the three versions that take a bitboard as input, along with
+ * their private helper methods. The versions that take an `Estado` (State) object are
+ * already implemented; they simply delegate to the bitboard-based versions. To read a
+ * cell from a bitboard, use `Estado.ficha(bitboard, casilla)`—do not construct an `Estado` object.
+ */
 public final class Heuristicas {
 
     private Heuristicas() {}
 
-    // Devuelve 0 para que las estrategias no informadas (Tarea 2) funcionen sin heuristica
-    public static int heuristicaManhattanToroidal(Estado estado) { return 0; }
-    public static int heuristicaManhattanAdmisible(Estado estado) { return 0; }
-    public static int heuristicaPermutaciones(Estado estado) { return 0; }
+    /** Version con Estado de {@link #heuristicaManhattanToroidal(long)}. */
+    public static int heuristicaManhattanToroidal(Estado estado) {
+        return heuristicaManhattanToroidal(estado.bitboard());
+    }
+
+    /**
+     * Sum of toroidal Manhattan distances from each tile to its target square.
+     * For tile v at square i: d_row = min(|fi-fv|, 4-|fi-fv|); the same applies to the column.
+     * It is not admissible (a single action moves 8 tiles), but it is informative.
+     * TODO: implement.
+     */
+    public static int heuristicaManhattanToroidal(long bitboard) {
+        // TODO: iterate through the 16 squares using Estado.ficha(bitboard, square),
+        //       calculate the toroidal distance for the row and column, and sum them up
+        throw new UnsupportedOperationException("TODO: Tarea 3 - heuristicaManhattanToroidal");
+    }
+
+    /** Version con Estado de {@link #heuristicaManhattanAdmisible(long)}. */
+    public static int heuristicaManhattanAdmisible(Estado estado) {
+        return heuristicaManhattanAdmisible(estado.bitboard());
+    }
+
+    /**
+     * Admissible Manhattan distance: max(ceil(rowSum/4), ceil(colSum/4)).
+     * A single chained action can reduce row distances by at most 4 and column distances by at most 4.
+     * Since both improvements occur within the same action, the bound is the maximum of the two quotients.
+     * TODO: implement.
+     */
+    public static int heuristicaManhattanAdmisible(long bitboard) {
+        // TODO: accumulate `sumaFila` and `sumaCol` (toroidal row and column distances, separately)
+        //       return Math.max((sumaFila + LADO - 1) / LADO, (sumaCol + LADO - 1) / LADO)
+        throw new UnsupportedOperationException("TODO: Tarea 3 - heuristicaManhattanAdmisible");
+    }
+
+    /** Version con Estado de {@link #heuristicaPermutaciones(long)}. */
+    public static int heuristicaPermutaciones(Estado estado) {
+        return heuristicaPermutaciones(estado.bitboard());
+    }
+
+    /**
+     * Row and column permutation heuristic (NOT admissible).
+     * Combines the positional cost (moving tiles to their correct row/column) with the
+     * internal ordering cost (rotating tiles within their target row/column).
+     * It takes the maximum of both components because each action advances both the row and the column.
+     *
+     * NOTE: The ordering component is NOT a lower bound (a tile could leave its
+     * row/column and return already correctly aligned); therefore, the heuristic
+     * may overestimate and does NOT guarantee optimality in A*. Counterexample: 00011404120906071310150308050211
+     * has an optimal value of <= 7, but this heuristic returns 8. For optimality, use
+     * MANHATTAN_ADMISIBLE, PARES_8, IMPARES_8, or PBD_8.
+     * TODO: Implement.
+     */
+    public static int heuristicaPermutaciones(long bitboard) {
+        // TODO: calculate posFilas, posCols, ordFilas (costeOrdenFilas), and ordCols (costeOrdenColumnas)
+        //       return Math.max(Math.max(posFilas, posCols), Math.max(ordFilas, ordCols))
+        throw new UnsupportedOperationException("TODO: Tarea 3 - heuristicaPermutaciones");
+    }
+
+    // =========================================================================
+    // Private helpers for heuristicPermutations — TODO Task 3
+    // =========================================================================
+
+
+   /** Cost of ordering the pieces within each row (this is NOT a lower bound; see above). */
+    private static int costeOrdenFilas(long bitboard) {
+        throw new UnsupportedOperationException("TODO: Tarea 3");
+    }
+
+    /** Cost of ordering the pieces within each column (this is NOT a lower bound; see above). */
+    private static int costeOrdenColumnas(long bitboard) {
+        throw new UnsupportedOperationException("TODO: Tarea 3");
+    }
+
+    /**
+     * Minimum rotations of the given row to align the homing pieces with their target column.
+     * Test the 4 possible shifts and choose the one that maximizes the number of aligned pieces.
+     */
+    private static int minimoRotaciones(int[] fichas, int n, int fila, long bitboard) {
+        throw new UnsupportedOperationException("TODO: Tarea 3");
+    }
+
+    /** Minimum rotations of the given column to align the homing pieces with their target row. */
+    private static int minimoRotacionesColumna(int[] fichas, int n, int col, long bitboard) {
+        throw new UnsupportedOperationException("TODO: Tarea 3");
+    }
+
+    /** Column (0..3) where the game piece is located in the given row. */
+    private static int localizarEnFila(long bitboard, int fila, int ficha) {
+        throw new UnsupportedOperationException("TODO: Tarea 3");
+    }
+
+    /** Row (0..3) where the game piece is located in the given column. */
+    private static int localizarEnColumna(long bitboard, int ficha, int col) {
+        throw new UnsupportedOperationException("TODO: Tarea 3");
+    }
 }
