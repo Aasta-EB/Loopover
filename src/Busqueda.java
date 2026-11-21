@@ -21,6 +21,7 @@
  * the skeleton code depend on it.
  */
 
+import java.util.function.LongToIntFunction;
 import java.util.function.ToIntFunction;
 
 /**
@@ -54,7 +55,7 @@ public final class Busqueda {
     private final Estrategia estrategia;
     private final int profundidadMaxima;
     private final int maxNodosArbol;
-    private final ToIntFunction<Estado> heuristica; // This variable is changed due to LongToIntFunction making the constructors of this class undefined
+    private final LongToIntFunction heuristica; // This variable is changed due to LongToIntFunction making the constructors of this class undefined
     private final long maxVisitados;
 
     private int nodosEnArbol;
@@ -72,12 +73,12 @@ public final class Busqueda {
         this(estadoInicial, estrategia, profundidadMaxima, maxNodosArbol, Heuristicas::heuristicaManhattanToroidal);
     }
 
-    public Busqueda(Estado estadoInicial, Estrategia estrategia, int profundidadMaxima, int maxNodosArbol, ToIntFunction<Estado> heuristica) {
+    public Busqueda(Estado estadoInicial, Estrategia estrategia, int profundidadMaxima, int maxNodosArbol, LongToIntFunction heuristica) {
         this(estadoInicial, estrategia, profundidadMaxima, maxNodosArbol, heuristica, 0L);
     }
 
     public Busqueda(Estado estadoInicial, Estrategia estrategia, int profundidadMaxima,
-                    int maxNodosArbol, ToIntFunction<Estado> heuristica, long maxVisitados) {
+                    int maxNodosArbol, LongToIntFunction heuristica, long maxVisitados) {
         if (estadoInicial == null) throw new IllegalArgumentException("El estado inicial no puede ser nulo");
         if (estrategia == null)    throw new IllegalArgumentException("La estrategia no puede ser nula");
         if (profundidadMaxima < 0) throw new IllegalArgumentException("La profundidad maxima debe ser >= 0: " + profundidadMaxima);
