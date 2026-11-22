@@ -207,7 +207,7 @@ public final class Estado {
         List<Sucesor> successors = new ArrayList<>();
         for(int action : ACCIONES)
         {
-            Sucesor inSuccesors = new Sucesor(action, aplicar(action), 1.0f);
+            Sucesor inSuccesors = new Sucesor(action, aplicar(action), 1);
             successors.add(inSuccesors);
         }
 
