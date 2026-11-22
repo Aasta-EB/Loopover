@@ -55,7 +55,7 @@ public final class Busqueda {
     private final Estrategia estrategia;
     private final int profundidadMaxima;
     private final int maxNodosArbol;
-    private final LongToIntFunction heuristica; // This variable is changed due to LongToIntFunction making the constructors of this class undefined
+    private final LongToIntFunction heuristica; 
     private final long maxVisitados;
 
     private int nodosEnArbol;
