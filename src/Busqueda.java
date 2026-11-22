@@ -22,7 +22,6 @@
  */
 
 import java.util.function.LongToIntFunction;
-import java.util.function.ToIntFunction;
 
 /**
  * State-space search with configurable strategies and pruning based on
@@ -140,7 +139,7 @@ public final class Busqueda {
             for(int i = 0; i < Estado.NUM_ACCIONES; i++)
             {
                 Nodo child = new Nodo(actual, i);
-                child.fijarHeuristica(heuristica.applyAsInt(child.estado()));
+                child.fijarHeuristica(heuristica.applyAsInt(child.estado().bitboard()));
                 asignarValor(child);
                 frontier.insertar(child);
             }
@@ -154,6 +153,20 @@ public final class Busqueda {
     public int estadosVisitados() { return estadosVisitados; }
     public long tiempoMs() { return tiempoMs; }
     public boolean limiteVisitadosAlcanzado() { return limiteVisitadosAlcanzado; }
+    
+    // Added for task 3
+    public boolean limiteReexpansionesAlcanzado() 
+    { 
+        return false; 
+    }
+    public boolean arbolLleno() 
+    {
+        return nodosEnArbol >= maxNodosArbol; 
+    }
+    public boolean profundidadAlcanzada() 
+    { 
+        return false; 
+    }
 
     /**
      * Assigns the node's sorting value according to the strategy.
