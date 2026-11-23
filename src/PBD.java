@@ -61,12 +61,12 @@ public final class PBD {
 
     /** Number of entries in the table. TODO: return datos.length */
     public int tamanno() {
-        throw new UnsupportedOperationException("TODO: Tarea 3");
+        return datos.length;
     }
 
     /** Items tracked in ascending order. TODO: return piezas.clone() */
     public int[] piezas() {
-        throw new UnsupportedOperationException("TODO: Tarea 3");
+        return piezas.clone();
     }
 
     /**

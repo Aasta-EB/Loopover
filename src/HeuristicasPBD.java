@@ -42,7 +42,9 @@ public final class HeuristicasPBD {
      */
     public HeuristicasPBD() throws IOException {
         // TODO
-        throw new UnsupportedOperationException("TODO: Tarea 3 - HeuristicasPBD()");
+        this.pares = PBD.desdeRecurso(RECURSO_PARES, 0);
+        this.impares = PBD.desdeRecurso(RECURSO_IMPARES, 1);
+        this.l = PBD.desdeRecurso(RECURSO_L, PIEZAS_L);
     }
 
    /**
@@ -53,17 +55,18 @@ public final class HeuristicasPBD {
         // TODO: switch (tipo) { case PARES_8 → pares::valor; case IMPARES_8 → impares::valor;
         //       case PBD_8 → estado → Math.max(pares.valor(estado), impares.valor(estado));
         //       case PBD_8_SUMA → estado → pares.valor(estado) + impares.valor(estado); }
+
         throw new UnsupportedOperationException("TODO: Tarea 3 - funcion(Tipo)");
     }
 
     /** TODO: return pares.valor(estado) */
     public int valorPares(Estado estado) {
-        throw new UnsupportedOperationException("TODO: Tarea 3");
+        return pares.valor(estado);
     }
 
     /** TODO: return impares.valor(estado) */
     public int valorImpares(Estado estado) {
-        throw new UnsupportedOperationException("TODO: Tarea 3");
+        return impares.valor(estado);
     }
 
     /** max(pares, impares) — admisible. TODO: implementar. */
