@@ -56,7 +56,27 @@ public final class HeuristicasPBD {
         //       case PBD_8 → estado → Math.max(pares.valor(estado), impares.valor(estado));
         //       case PBD_8_SUMA → estado → pares.valor(estado) + impares.valor(estado); }
 
-        throw new UnsupportedOperationException("TODO: Tarea 3 - funcion(Tipo)");
+        switch(tipo)
+        {
+            case PARES_8: 
+                return pares::valor;
+                break; 
+            case IMPARES_8: 
+                return impares::valor; 
+                break; 
+            case PBD_8: 
+                PBD
+            Estado estado = 
+                return Math.max(pares.valor(estado), impares.valor(estado));
+                break; 
+            case PBD_8_SUMA: 
+                return pares.valor(estado) + impares.valor(estado);
+            break; 
+            default: 
+                throw new UnsupportedOperationException("TODO: Tarea 3 - funcion(Tipo)");
+                break; 
+
+        }
     }
 
     /** TODO: return pares.valor(estado) */
@@ -71,21 +91,32 @@ public final class HeuristicasPBD {
 
     /** max(pares, impares) — admisible. TODO: implementar. */
     public int valorMaximo(Estado estado) {
-        throw new UnsupportedOperationException("TODO: Tarea 3");
+        return Math.max(pares.valor(estado), impares.valor(estado));
     }
 
     /** pares + impares — NO admisible. TODO: implementar. */
     public int valorSuma(Estado estado) {
-        throw new UnsupportedOperationException("TODO: Tarea 3");
+        return pares.valor(estado)+impares.valor(estado); 
     }
 
     /** patron en L. TODO: return l.valor(estado) */
     public int valorL(Estado estado) {
-        throw new UnsupportedOperationException("TODO: Tarea 3");
+        return l.valor(estado);
     }
 
     /** max(pares, impares, patron L) — admisible. TODO: implementar. */
     public int valorMaximoConL(Estado estado) {
-        throw new UnsupportedOperationException("TODO: Tarea 3");
+        if(pares.valor(estado) < impares.valor(estado))
+        {
+            return Math.max(l.valor(estado), impares.valor(estado));
+        }
+        else if(l.valor(estado) < impares.valor(estado))
+        {
+            return Math.max(pares.valor(estado), impares.valor(estado));
+        }
+        else
+        {
+            throw new UnsupportedOperationException("TODO: Tarea 3 - valorMaximoConL");
+        }
     }
 }

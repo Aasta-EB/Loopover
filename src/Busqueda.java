@@ -149,10 +149,25 @@ public final class Busqueda {
         return null; 
     }
 
-    public int nodosExpandidos() { return nodosExpandidos; }
-    public int estadosVisitados() { return estadosVisitados; }
-    public long tiempoMs() { return tiempoMs; }
-    public boolean limiteVisitadosAlcanzado() { return limiteVisitadosAlcanzado; }
+    public int nodosExpandidos() 
+    { 
+        return nodosExpandidos; 
+    }
+
+    public int estadosVisitados() 
+    { 
+        return estadosVisitados; 
+    }
+
+    public long tiempoMs() 
+    { 
+        return tiempoMs; 
+    }
+
+    public boolean limiteVisitadosAlcanzado() 
+    { 
+        return limiteVisitadosAlcanzado; 
+    }
     
     // Added for task 3
     public boolean limiteReexpansionesAlcanzado() 
@@ -184,7 +199,18 @@ public final class Busqueda {
                 nodo.fijarValor(nodo.costoAcumulado());
                 break;
                 
-            case VORAZ, A_ESTRELLA, A_ESTRELLA_ACOTADA: throw new UnsupportedOperationException("TODO: Tarea 3 - estrategia informada");
+            case VORAZ:
+                nodo.fijarValor(nodo.heuristica());
+                break;
+
+            case A_ESTRELLA:
+                nodo.fijarValor(nodo.heuristica()+nodo.heuristica());
+                break;
+
+            case A_ESTRELLA_ACOTADA: 
+                nodo.fijarValor(nodo.heuristica()+nodo.heuristica());
+                break;
+                
             default:
                 nodo.fijarValor(0);
                 break;

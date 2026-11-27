@@ -65,6 +65,13 @@ public final class Heuristicas {
     public static int heuristicaPermutaciones(long bitboard) {
         // TODO: calculate posFilas, posCols, ordFilas (costeOrdenFilas), and ordCols (costeOrdenColumnas)
         //       return Math.max(Math.max(posFilas, posCols), Math.max(ordFilas, ordCols))
+
+        int posFilas = ;
+        int posCols = ; 
+        int ordFilas = ;
+        int ordCols = ; 
+
+        return Math.max(Math.max(posFilas, posCols), Math.max(ordFilas, ordCols));
         throw new UnsupportedOperationException("TODO: Tarea 3 - heuristicaPermutaciones");
     }
 

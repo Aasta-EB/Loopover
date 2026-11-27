@@ -150,6 +150,11 @@ public final class Nodo implements Comparable<Nodo> {
         return costoAcumulado; 
     }
 
+    public int heuristica()
+    {
+        return heuristica;
+    }
+
     public void fijarHeuristica(int heuristica) 
     { 
         this.heuristica = heuristica;
@@ -163,16 +168,25 @@ public final class Nodo implements Comparable<Nodo> {
         this.valor = valor; 
     }
 
-    // Gestion de hijos para SMA* — TODO: Tarea 3
-    public void marcarHijoGenerado(int indiceAccion) { throw new UnsupportedOperationException("TODO: Tarea 3"); }
-    public void marcarHijoPodado(int indiceAccion) { throw new UnsupportedOperationException("TODO: Tarea 3"); }
-    public int mascaraHijosPendientes() { throw new UnsupportedOperationException("TODO: Tarea 3"); }
-    public boolean tieneHijosPendientes() { throw new UnsupportedOperationException("TODO: Tarea 3"); }
-    public boolean tieneHijosVivos() { throw new UnsupportedOperationException("TODO: Tarea 3"); }
-    public void marcarExpandido(){ throw new UnsupportedOperationException("TODO: Tarea 3"); }
-    public boolean necesitaReexpansion() { throw new UnsupportedOperationException("TODO: Tarea 3"); }
-    public boolean agotado()    { throw new UnsupportedOperationException("TODO: Tarea 3"); }
-    public void respaldarMinimo(int valor) { throw new UnsupportedOperationException("TODO: Tarea 3"); }
+    // Child management for SMA* — TODO: Tarea 3
+    public void marcarHijoGenerado(int indiceAccion) 
+    { throw new UnsupportedOperationException("TODO: Tarea 3"); }
+    public void marcarHijoPodado(int indiceAccion) 
+    { throw new UnsupportedOperationException("TODO: Tarea 3"); }
+    public int mascaraHijosPendientes() 
+    { throw new UnsupportedOperationException("TODO: Tarea 3"); }
+    public boolean tieneHijosPendientes() 
+    { throw new UnsupportedOperationException("TODO: Tarea 3"); }
+    public boolean tieneHijosVivos() 
+    { throw new UnsupportedOperationException("TODO: Tarea 3"); }
+    public void marcarExpandido()
+    { throw new UnsupportedOperationException("TODO: Tarea 3"); }
+    public boolean necesitaReexpansion() 
+    { throw new UnsupportedOperationException("TODO: Tarea 3"); }
+    public boolean agotado()    
+    { throw new UnsupportedOperationException("TODO: Tarea 3"); }
+    public void respaldarMinimo(int valor) 
+    { throw new UnsupportedOperationException("TODO: Tarea 3"); }
 
     public boolean esRaiz() {
         // TODO: return padre == null
