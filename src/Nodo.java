@@ -170,23 +170,67 @@ public final class Nodo implements Comparable<Nodo> {
 
     // Child management for SMA* — TODO: Tarea 3
     public void marcarHijoGenerado(int indiceAccion) 
-    { throw new UnsupportedOperationException("TODO: Tarea 3"); }
+    { 
+        this.hijosVivos++;
+        // throw new UnsupportedOperationException("TODO: Tarea 3"); 
+    }
     public void marcarHijoPodado(int indiceAccion) 
-    { throw new UnsupportedOperationException("TODO: Tarea 3"); }
-    public int mascaraHijosPendientes() 
-    { throw new UnsupportedOperationException("TODO: Tarea 3"); }
-    public boolean tieneHijosPendientes() 
-    { throw new UnsupportedOperationException("TODO: Tarea 3"); }
-    public boolean tieneHijosVivos() 
-    { throw new UnsupportedOperationException("TODO: Tarea 3"); }
-    public void marcarExpandido()
-    { throw new UnsupportedOperationException("TODO: Tarea 3"); }
+    { 
+        this.hijosVivos--; 
+        // throw new UnsupportedOperationException("TODO: Tarea 3"); 
+    }
+    public int mascaraHijosPendientes() // ____________________________
+    { 
+        return hijosPendientes; 
+        // throw new UnsupportedOperationException("TODO: Tarea 3"); 
+    }
+    public boolean tieneHijosPendientes() // _________________________
+    { 
+        return hijosPendientes != 0; 
+        // throw new UnsupportedOperationException("TODO: Tarea 3"); 
+    }
+    public boolean tieneHijosVivos() // ___________________________
+    { 
+        return hijosVivos != 0; 
+        // throw new UnsupportedOperationException("TODO: Tarea 3"); 
+    }
+    public void marcarExpandido() // _________________________
+    { 
+        this.expandido = true; 
+        // throw new UnsupportedOperationException("TODO: Tarea 3"); 
+    }
     public boolean necesitaReexpansion() 
-    { throw new UnsupportedOperationException("TODO: Tarea 3"); }
+    { 
+        if(this.tieneHijosPendientes())
+        {
+            return true;
+        }
+        else
+        {
+            return false; 
+        }
+        // throw new UnsupportedOperationException("TODO: Tarea 3"); 
+    }
     public boolean agotado()    
-    { throw new UnsupportedOperationException("TODO: Tarea 3"); }
+    { 
+        if(this.tieneHijosPendientes())
+        {
+            return false; 
+        }
+        else
+        {
+            return true; 
+        }
+        // throw new UnsupportedOperationException("TODO: Tarea 3"); 
+    }
     public void respaldarMinimo(int valor) 
-    { throw new UnsupportedOperationException("TODO: Tarea 3"); }
+    { 
+        if(this.valor < valor)
+        {
+            this.valor = valor; 
+        }
+        // throw new UnsupportedOperationException("TODO: Tarea 3"); 
+    }
 
     public boolean esRaiz() {
         // TODO: return padre == null

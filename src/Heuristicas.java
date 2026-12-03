@@ -24,11 +24,16 @@ public final class Heuristicas {
     public static int heuristicaManhattanToroidal(long bitboard) {
         // TODO: iterate through the 16 squares using Estado.ficha(bitboard, square),
         //       calculate the toroidal distance for the row and column, and sum them up
+
+
+
+        // int ficha = (int) ((bitboard >>> (4 * i)) & 0xF);
         throw new UnsupportedOperationException("TODO: Tarea 3 - heuristicaManhattanToroidal");
     }
 
     /** Version con Estado de {@link #heuristicaManhattanAdmisible(long)}. */
     public static int heuristicaManhattanAdmisible(Estado estado) {
+
         return heuristicaManhattanAdmisible(estado.bitboard());
     }
 
@@ -41,7 +46,21 @@ public final class Heuristicas {
     public static int heuristicaManhattanAdmisible(long bitboard) {
         // TODO: accumulate `sumaFila` and `sumaCol` (toroidal row and column distances, separately)
         //       return Math.max((sumaFila + LADO - 1) / LADO, (sumaCol + LADO - 1) / LADO)
-        throw new UnsupportedOperationException("TODO: Tarea 3 - heuristicaManhattanAdmisible");
+        
+        int sumaFila = heuristicaManhattanToroidal(bitboard);
+
+        int sumaCol = heuristicaManhattanAdmisible(bitboard);
+
+        for(int i = 0; i < 16; i++)
+        {
+            for(int j = 0; j < 16; j++)
+            {
+                
+            }
+        }
+        
+        return Math.max((sumaFila + Estado.LADO - 1) / Estado.LADO, (sumaCol + Estado.LADO - 1) / Estado.LADO);
+        // throw new UnsupportedOperationException("TODO: Tarea 3 - heuristicaManhattanAdmisible");
     }
 
     /** Version con Estado de {@link #heuristicaPermutaciones(long)}. */
@@ -65,13 +84,13 @@ public final class Heuristicas {
     public static int heuristicaPermutaciones(long bitboard) {
         // TODO: calculate posFilas, posCols, ordFilas (costeOrdenFilas), and ordCols (costeOrdenColumnas)
         //       return Math.max(Math.max(posFilas, posCols), Math.max(ordFilas, ordCols))
-
+        /* 
         int posFilas = ;
         int posCols = ; 
         int ordFilas = ;
         int ordCols = ; 
-
-        return Math.max(Math.max(posFilas, posCols), Math.max(ordFilas, ordCols));
+        */
+        // return Math.max(Math.max(posFilas, posCols), Math.max(ordFilas, ordCols));
         throw new UnsupportedOperationException("TODO: Tarea 3 - heuristicaPermutaciones");
     }
 

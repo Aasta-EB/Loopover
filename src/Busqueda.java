@@ -204,11 +204,11 @@ public final class Busqueda {
                 break;
 
             case A_ESTRELLA:
-                nodo.fijarValor(nodo.heuristica()+nodo.heuristica());
+                nodo.fijarValor(nodo.costoAcumulado()+nodo.heuristica());
                 break;
 
             case A_ESTRELLA_ACOTADA: 
-                nodo.fijarValor(nodo.heuristica()+nodo.heuristica());
+                nodo.fijarValor(nodo.costoAcumulado()+nodo.heuristica());
                 break;
                 
             default:
@@ -224,6 +224,22 @@ public final class Busqueda {
      * TODO: implement in Task 3.
      */
     private boolean hacerSitio(Frontera frontera) {
-        throw new UnsupportedOperationException("TODO: Tarea 3 - hacerSitio()");
+        Nodo node = frontera.eliminarPeorHojaNoRaiz(); 
+        if(node == null)
+        {
+            return false; 
+        }
+        nodosEnArbol--; 
+
+        if(node.padre().valor() < node.valor() )
+        {
+            node.padre().respaldarMinimo(node.valor());
+            node.padre().marcarHijoPodado(node.accion());
+            frontera.insertar(node.padre());
+        }
+
+        return true;
+
+        // throw new UnsupportedOperationException("TODO: Tarea 3 - hacerSitio()");
     }
 }

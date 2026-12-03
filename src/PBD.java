@@ -25,6 +25,12 @@ public final class PBD {
 
     // Lehmer coefficients: P(14,0)=1, P(14,1)=9, P(14,2)=90, ..., P(14,6)=2162160
     // COEFS[i] = descending product (14-i+1)*(14-i)*(...)*(14-6+1)
+
+
+    // Lehmer coefficients, from the first remaining element to the last:
+    // P(14,6)=2162160, P(13,5)=154440, ..., P(9,1)=9, P(8,0)=1
+    // COEFS[i] = P(14-i, 6-i): product starting from 14-i downwards, with 6-i factors
+    // (for the last element, the product is empty and equals 1)
     static final int[] COEFS = {2_162_160, 154_440, 11_880, 990, 90, 9, 1};
 
     // SWAR masks for nibble-by-value searching (locatePiece)
@@ -83,6 +89,8 @@ public final class PBD {
      */
     private PBD(byte[] completo, int[] piezas) throws IOException {
         // TODO: validate, sort, and calculate size, remainder, and coefficients
+        if(piezas.length >= 2 && piezas.length <= 10){ this.piezas = piezas; }
+
         throw new UnsupportedOperationException("TODO: Tarea 3 - PBD(byte[], int[])");
     }
 
@@ -96,7 +104,12 @@ public final class PBD {
      */
     public int valor(long tablero) {
         // TODO
-        throw new UnsupportedOperationException("TODO: Tarea 3 - valor(long)");
+        long normalized = normalizar(tablero);
+        int index = calcularIndice(normalized);
+
+        return datos[index] & 0xFF; 
+
+        // throw new UnsupportedOperationException("TODO: Tarea 3 - valor(long)");
     }
 
     public int valor(Estado estado) {
@@ -123,7 +136,17 @@ public final class PBD {
      * Call `rotarColumna(e, true)` `dr` times and `rotarFila(e, true)` `dc` times.
      */
     private static long trasladar(long e, int dr, int dc) {
-        throw new UnsupportedOperationException("TODO: Tarea 3 - trasladar");
+        for(int i = 0; i < dr; i++)
+        {
+            e = rotarColumna(e, true); 
+        }
+        for(int j = 0; j < dc; j++)
+        {
+            e = rotarFila(e, true);
+        }
+
+        return e; 
+        // throw new UnsupportedOperationException("TODO: Tarea 3 - trasladar");
     }
 
     /** Rotates all rows one cell to the right (right=true) or to the left. */
@@ -151,7 +174,12 @@ public final class PBD {
      */
     static int localizarPieza(long e, int v) {
         // TODO
-        throw new UnsupportedOperationException("TODO: Tarea 3 - localizarPieza");
+        long y = (long) Math.pow(e, (MASCARA_UNOS * v)); 
+        long anySet = (y | (y<<1) | (y<<2) | (y<<3)) & MASCARA_TOPS;
+        long zero = (~anySet) & MASCARA_TOPS; 
+        return Long.numberOfTrailingZeros(zero);
+
+        // throw new UnsupportedOperationException("TODO: Tarea 3 - localizarPieza");
     }
 
     // =========================================================================
@@ -181,6 +209,21 @@ public final class PBD {
      */
     int calcularIndice(long e) {
         // TODO
-        throw new UnsupportedOperationException("TODO: Tarea 3 - calcularIndice");
+
+        int celda;
+        int range;
+        int idx =0; 
+        int used = 0; 
+
+        for(int i = 0; i < resto.length; i++)
+        {
+           celda = localizarPieza(e, i);
+           range = rangoLibre(celda) - Integer.bitCount(used & ((1 << celda) - 1));
+           idx += range * COEFS[i];
+           used |= (1 << celda); 
+        }
+
+        return used; 
+        // throw new UnsupportedOperationException("TODO: Tarea 3 - calcularIndice");
     }
 }
