@@ -171,11 +171,13 @@ public final class Nodo implements Comparable<Nodo> {
     // Child management for SMA* — TODO: Tarea 3
     public void marcarHijoGenerado(int indiceAccion) 
     { 
+        hijosPendientes &= ~(1 << indiceAccion); 
         this.hijosVivos++;
         // throw new UnsupportedOperationException("TODO: Tarea 3"); 
     }
     public void marcarHijoPodado(int indiceAccion) 
     { 
+        hijosPendientes |= (1 << indiceAccion); 
         this.hijosVivos--; 
         // throw new UnsupportedOperationException("TODO: Tarea 3"); 
     }
@@ -201,7 +203,7 @@ public final class Nodo implements Comparable<Nodo> {
     }
     public boolean necesitaReexpansion() 
     { 
-        if(this.tieneHijosPendientes())
+        if(this.tieneHijosPendientes() || this.expandido)
         {
             return true;
         }

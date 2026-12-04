@@ -11,6 +11,8 @@
  * other classes in the skeleton code depend on it.
  */
 
+import java.util.Iterator;
+
 import com.google.common.collect.MinMaxPriorityQueue;
 
 /**
@@ -114,7 +116,31 @@ public final class Frontera {
      * TODO: Implement in Task 3.
      */
     public Nodo eliminarPeorHojaNoRaiz() {
-        throw new UnsupportedOperationException("TODO: Tarea 3");
+        
+        Iterator<Nodo> iter = new iterator<>();
+        int higestValor = 0; 
+        Nodo worstNodo = new Nodo(); 
+        for(int i = 0; i < heap.size(); i++)
+        {
+            if(iter.hasNext())
+            {
+                if(heap.peekFirst().tieneHijosPendientes() && 
+                heap.peekFirst().tieneHijosPendientes() && heap.peekFirst().padre() != null)
+                {
+                    if(heap.peekFirst().valor() > higestValor)
+                    {
+                        higestValor = heap.peekFirst().valor();
+                        worstNodo = heap.peekFirst();
+                    }
+                }
+            }
+
+        }
+
+        heap.remove(worstNodo);
+
+        return worstNodo;
+        // throw new UnsupportedOperationException("TODO: Tarea 3");
     }
 }
 

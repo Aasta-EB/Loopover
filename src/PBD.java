@@ -51,6 +51,8 @@ public final class PBD {
      */
     public static PBD desdeRecurso(String nombreRecurso, int minimo) throws IOException {
         // TODO
+
+
         throw new UnsupportedOperationException("TODO: Tarea 3 - desdeRecurso(String,int)");
     }
 
@@ -62,6 +64,7 @@ public final class PBD {
      */
     public static PBD desdeRecurso(String nombreRecurso, int[] piezas) throws IOException {
         // TODO
+
         throw new UnsupportedOperationException("TODO: Tarea 3 - desdeRecurso(String,int[])");
     }
 
@@ -91,7 +94,11 @@ public final class PBD {
         // TODO: validate, sort, and calculate size, remainder, and coefficients
         if(piezas.length >= 2 && piezas.length <= 10){ this.piezas = piezas; }
 
-        throw new UnsupportedOperationException("TODO: Tarea 3 - PBD(byte[], int[])");
+        this.datos
+        this.resto
+        this.coefs
+        this.minimo
+        // throw new UnsupportedOperationException("TODO: Tarea 3 - PBD(byte[], int[])");
     }
 
     // =========================================================================
@@ -174,10 +181,10 @@ public final class PBD {
      */
     static int localizarPieza(long e, int v) {
         // TODO
-        long y = (long) Math.pow(e, (MASCARA_UNOS * v)); 
+        long y = e^(MASCARA_UNOS * v); 
         long anySet = (y | (y<<1) | (y<<2) | (y<<3)) & MASCARA_TOPS;
         long zero = (~anySet) & MASCARA_TOPS; 
-        return Long.numberOfTrailingZeros(zero);
+        return Long.numberOfTrailingZeros(zero)/4;
 
         // throw new UnsupportedOperationException("TODO: Tarea 3 - localizarPieza");
     }
@@ -217,13 +224,13 @@ public final class PBD {
 
         for(int i = 0; i < resto.length; i++)
         {
-           celda = localizarPieza(e, i);
+           celda = localizarPieza(e, resto[i]);
            range = rangoLibre(celda) - Integer.bitCount(used & ((1 << celda) - 1));
            idx += range * COEFS[i];
            used |= (1 << celda); 
         }
 
-        return used; 
+        return idx; 
         // throw new UnsupportedOperationException("TODO: Tarea 3 - calcularIndice");
     }
 }
