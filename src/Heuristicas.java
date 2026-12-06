@@ -101,12 +101,60 @@ public final class Heuristicas {
 
    /** Cost of ordering the pieces within each row (this is NOT a lower bound; see above). */
     private static int costeOrdenFilas(long bitboard) {
-        throw new UnsupportedOperationException("TODO: Tarea 3");
+
+        int rowCost = 0; 
+        for(int row = 0; row < 4; row++)
+        {
+
+            int[] tiles = new int[4];
+            int n = 0; 
+            for(int i = 0; i < 4; i++)
+            {
+                int tile = (int) ((bitboard >>> ((row * 4 + i)*4)) & 0xF); 
+                if(tile/4 == row)
+                {
+                    tiles[n++] = tile; 
+                }
+            }
+
+            int cost = minimoRotaciones(tiles, n, row, bitboard);
+            if(cost > rowCost)
+            {
+                rowCost = cost;
+            }
+        }
+
+        return rowCost; 
+        // throw new UnsupportedOperationException("TODO: Tarea 3");
     }
 
     /** Cost of ordering the pieces within each column (this is NOT a lower bound; see above). */
     private static int costeOrdenColumnas(long bitboard) {
-        throw new UnsupportedOperationException("TODO: Tarea 3");
+
+        int columnCost = 0; 
+        for(int column = 0; column < 4; column++)
+        {
+
+            int[] tiles = new int[4];
+            int n = 0; 
+            for(int i = 0; i < 4; i++)
+            {
+                int tile = (int) ((bitboard >>> ((i * 4 + column)*4)) & 0xF); 
+                if(tile%4 == column)
+                {
+                    tiles[n++] = tile; 
+                }
+            }
+
+            int cost = minimoRotacionesColumna(tiles, n, column, bitboard);
+            if(cost > columnCost)
+            {
+                columnCost = cost;
+            }
+        }
+
+        return columnCost; 
+        // throw new UnsupportedOperationException("TODO: Tarea 3");
     }
 
     /**
@@ -114,21 +162,45 @@ public final class Heuristicas {
      * Test the 4 possible shifts and choose the one that maximizes the number of aligned pieces.
      */
     private static int minimoRotaciones(int[] fichas, int n, int fila, long bitboard) {
+
         throw new UnsupportedOperationException("TODO: Tarea 3");
     }
 
     /** Minimum rotations of the given column to align the homing pieces with their target row. */
     private static int minimoRotacionesColumna(int[] fichas, int n, int col, long bitboard) {
+
         throw new UnsupportedOperationException("TODO: Tarea 3");
     }
 
     /** Column (0..3) where the game piece is located in the given row. */
     private static int localizarEnFila(long bitboard, int fila, int ficha) {
+
+
+        for(int i = 0; i < 4; i++)
+        {
+            int findingValue = (int) ((bitboard >>> ((fila * 4 + i)*4)) & 0xF); 
+            if(findingValue == ficha)
+            {
+                return i; 
+            }
+        }
+
         throw new UnsupportedOperationException("TODO: Tarea 3");
     }
 
     /** Row (0..3) where the game piece is located in the given column. */
     private static int localizarEnColumna(long bitboard, int ficha, int col) {
+
+        for(int i = 0; i < 4; i++)
+        {
+            int findingValue = (int) ((bitboard >>> ((i * 4 + col)*4)) & 0xF); 
+            if(findingValue == ficha)
+            {
+                return i; 
+            }
+        }
+
+
         throw new UnsupportedOperationException("TODO: Tarea 3");
     }
 }

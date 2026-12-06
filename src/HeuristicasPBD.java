@@ -60,23 +60,14 @@ public final class HeuristicasPBD {
         {
             case PARES_8: 
                 return pares::valor;
-                // break; 
             case IMPARES_8: 
                 return impares::valor; 
-                // break; 
             case PBD_8: 
-             /*    PBD
-            Estado estado = 
-                return Math.max(pares.valor(estado), impares.valor(estado));*/
-                break; 
+                return estado -> Math.max(pares.valor(estado), impares.valor(estado)); 
             case PBD_8_SUMA: 
-                /* 
-                return pares.valor(estado) + impares.valor(estado); */
-                break; 
+                return estado -> pares.valor(estado) + impares.valor(estado);
             default: 
-                // break; 
-                
-            throw new UnsupportedOperationException("TODO: Tarea 3 - funcion(Tipo)");
+                throw new UnsupportedOperationException("TODO: Tarea 3 - funcion(Tipo)");
 
         }
     }
