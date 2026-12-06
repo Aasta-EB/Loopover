@@ -1,4 +1,7 @@
 import java.io.IOException;
+import java.io.InputStream;
+import java.lang.reflect.Array;
+import java.util.Arrays;
 
 /**
  * PBD (Pattern DataBase) for the 4x4 Loopover.
@@ -52,8 +55,16 @@ public final class PBD {
     public static PBD desdeRecurso(String nombreRecurso, int minimo) throws IOException {
         // TODO
 
+        int[] tileArray = new int[8]; 
 
-        throw new UnsupportedOperationException("TODO: Tarea 3 - desdeRecurso(String,int)");
+        for(int i = 0; i < 8; i++)
+        {
+            tileArray[i] = minimo +2*i; 
+        }
+
+        return desdeRecurso(nombreRecurso, tileArray);
+
+        // throw new UnsupportedOperationException("TODO: Tarea 3 - desdeRecurso(String,int)");
     }
 
     /**
@@ -65,7 +76,16 @@ public final class PBD {
     public static PBD desdeRecurso(String nombreRecurso, int[] piezas) throws IOException {
         // TODO
 
-        throw new UnsupportedOperationException("TODO: Tarea 3 - desdeRecurso(String,int[])");
+        try(InputStream input = PBD.class.getResourceAsStream(nombreRecurso)){
+            if(input == null)
+            {
+                throw new IOException("Wrong with reading file in desde recurso");
+            }
+            byte[] allBytes = input.readAllBytes();
+            return new PBD(allBytes, piezas);
+
+        } 
+        // throw new UnsupportedOperationException("TODO: Tarea 3 - desdeRecurso(String,int[])");
     }
 
     /** Number of entries in the table. TODO: return datos.length */
@@ -92,13 +112,47 @@ public final class PBD {
      */
     private PBD(byte[] completo, int[] piezas) throws IOException {
         // TODO: validate, sort, and calculate size, remainder, and coefficients
-        if(piezas.length >= 2 && piezas.length <= 10){ this.piezas = piezas; }
+        if(piezas.length >= 2 && piezas.length <= 10)
+        { 
+            for(int i = 0; i < piezas.length; i++)
+            {
+                if((piezas[i] < 0) || (piezas[i] > 15))
+                {
+                    throw new IOException("Not correct value for piezas in PBD");
+                }
+                for(int j = i+1; j < piezas.length; j++)
+                {
+                    if(piezas[i] == piezas[j])
+                    {
+                        throw new IOException("Not correct value for piezas in PBD");
+                    }
+                }
+            }
 
+            
+            int[] copyOfPiezas = Arrays.copyOf(piezas, piezas.length);
+            int[] sortedPiezas = new int[piezas.length];
+            sortedPiezas = Arrays.sort(sortedPiezas);
+
+            this.piezas = sortedPiezas; 
+        }
+        else
+        {
+            throw new IOException("Wrong strcuture of input in PBD constructor");
+        }
+
+        int tamanno = P(15, piezas.length - 1);
+        if(completo.length == 4 + TAMANNO)
+        {
+
+        }
+        /* 
         this.datos
         this.resto
         this.coefs
         this.minimo
-        // throw new UnsupportedOperationException("TODO: Tarea 3 - PBD(byte[], int[])");
+        */
+        throw new UnsupportedOperationException("TODO: Tarea 3 - PBD(byte[], int[])");
     }
 
     // =========================================================================
@@ -135,7 +189,19 @@ public final class PBD {
      */
     long normalizar(long e) {
         // TODO
-        throw new UnsupportedOperationException("TODO: Tarea 3 - normalizar");
+        int cell = localizarPieza(e, minimo);
+
+        int cellRow = cell/4;
+        int cellColumn = cell%4;
+
+        int targetRow = minimo/4;
+        int targetColumn = minimo%4; 
+
+        int dr = (targetRow - cellRow + 4) % 4;
+        int dc = (targetColumn - cellColumn + 4) % 4;
+
+        return trasladar(e, dr, dc);
+        // throw new UnsupportedOperationException("TODO: Tarea 3 - normalizar");
     }
 
     /**
@@ -158,6 +224,25 @@ public final class PBD {
 
     /** Rotates all rows one cell to the right (right=true) or to the left. */
     private static long rotarFila(long e, boolean derecha) {
+        
+        long rowMask = e << MASCARA_UNOS;
+        long wrapMask = e << MASCARA_TOPS;
+
+
+        long rotated;
+        if(derecha)
+        {
+            rotated = ((extracted << BITS_POR_CASILLA) & rowMask)|((extracted >>> 12) & wrapMask);
+        }
+        else
+        {
+            rotated = ((extracted >>> BITS_POR_CASILLA) & rowMask)|((extracted << 12) & limitMask);
+        }
+
+        if(derecha)
+        {
+            e = 
+        }
         throw new UnsupportedOperationException("TODO: Tarea 3 - rotarFila");
     }
 
@@ -199,7 +284,13 @@ public final class PBD {
      */
     private int rangoLibre(int celda) {
         // TODO
-        throw new UnsupportedOperationException("TODO: Tarea 3 - rangoLibre");
+        if(celda < minimo)
+        {
+            return celda; 
+        }
+
+        return celda - 1; 
+        // throw new UnsupportedOperationException("TODO: Tarea 3 - rangoLibre");
     }
 
    /**
