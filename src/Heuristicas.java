@@ -1,3 +1,5 @@
+import java.io.IOException;
+
 /**
  * Admissible heuristics for the 4x4 Loopover puzzle based on toroidal geometry.
  *
@@ -24,11 +26,26 @@ public final class Heuristicas {
     public static int heuristicaManhattanToroidal(long bitboard) {
         // TODO: iterate through the 16 squares using Estado.ficha(bitboard, square),
         //       calculate the toroidal distance for the row and column, and sum them up
+        int totalDistance = 0; 
+        for(int i = 0; i < 16; i++)
+        {
+            int tile = (int) ((bitboard >>> (4 * i)) & 0xF);
+            int currentRowPos = i / 4; 
+            int currentColumnPos = i % 4;
+            int goalRow = tile / 4;
+            int goalColumn = tile % 4; 
 
+            int rowDistance = Math.abs(currentRowPos - goalRow);
+            int columnDistance = Math.abs(currentColumnPos - goalColumn);
+            int toroidalColumn = Math.min(columnDistance, 4 - columnDistance);
+            int toroidalRow = Math.min(rowDistance, 4 - rowDistance);
 
+            totalDistance += toroidalColumn + toroidalRow;
+        }
 
-        // int ficha = (int) ((bitboard >>> (4 * i)) & 0xF);
-        throw new UnsupportedOperationException("TODO: Tarea 3 - heuristicaManhattanToroidal");
+        return totalDistance;
+
+        // throw new UnsupportedOperationException("TODO: Tarea 3 - heuristicaManhattanToroidal");
     }
 
     /** Version con Estado de {@link #heuristicaManhattanAdmisible(long)}. */
@@ -46,20 +63,26 @@ public final class Heuristicas {
     public static int heuristicaManhattanAdmisible(long bitboard) {
         // TODO: accumulate `sumaFila` and `sumaCol` (toroidal row and column distances, separately)
         //       return Math.max((sumaFila + LADO - 1) / LADO, (sumaCol + LADO - 1) / LADO)
-        
-        int sumaFila = heuristicaManhattanToroidal(bitboard);
-
-        int sumaCol = heuristicaManhattanAdmisible(bitboard);
-
+        int sumRowDistance = 0; 
+        int sumColumnDistance = 0; 
         for(int i = 0; i < 16; i++)
         {
-            for(int j = 0; j < 16; j++)
-            {
-                
-            }
+            int tile = (int) ((bitboard >>> (4 * i)) & 0xF);
+            int currentRowPos = i / 4; 
+            int currentColumnPos = i % 4;
+            int goalRow = tile / 4;
+            int goalColumn = tile % 4; 
+
+            int rowDistance = Math.abs(currentRowPos - goalRow);
+            int columnDistance = Math.abs(currentColumnPos - goalColumn);
+            int toroidalColumn = Math.min(columnDistance, 4 - columnDistance);
+            int toroidalRow = Math.min(rowDistance, 4 - rowDistance);
+
+            sumRowDistance += toroidalRow;
+            sumColumnDistance += toroidalColumn;
         }
-        
-        return Math.max((sumaFila + Estado.LADO - 1) / Estado.LADO, (sumaCol + Estado.LADO - 1) / Estado.LADO);
+
+        return Math.max((sumRowDistance + Estado.LADO - 1) / Estado.LADO, (sumColumnDistance + Estado.LADO - 1) / Estado.LADO);
         // throw new UnsupportedOperationException("TODO: Tarea 3 - heuristicaManhattanAdmisible");
     }
 
@@ -84,14 +107,14 @@ public final class Heuristicas {
     public static int heuristicaPermutaciones(long bitboard) {
         // TODO: calculate posFilas, posCols, ordFilas (costeOrdenFilas), and ordCols (costeOrdenColumnas)
         //       return Math.max(Math.max(posFilas, posCols), Math.max(ordFilas, ordCols))
-        /* 
-        int posFilas = ;
-        int posCols = ; 
-        int ordFilas = ;
-        int ordCols = ; 
-        */
-        // return Math.max(Math.max(posFilas, posCols), Math.max(ordFilas, ordCols));
-        throw new UnsupportedOperationException("TODO: Tarea 3 - heuristicaPermutaciones");
+        // STILL NEED TO FIGURE OUT posFilas and posCols ___________________________________________________________________________________________________________________
+        int posFilas = 0;
+        int posCols = 0; 
+        int ordFilas = costeOrdenFilas(bitboard);
+        int ordCols = costeOrdenColumnas(bitboard); 
+        return Math.max(Math.max(posFilas, posCols), Math.max(ordFilas, ordCols));
+
+        // throw new UnsupportedOperationException("TODO: Tarea 3 - heuristicaPermutaciones");
     }
 
     // =========================================================================
@@ -163,13 +186,84 @@ public final class Heuristicas {
      */
     private static int minimoRotaciones(int[] fichas, int n, int fila, long bitboard) {
 
-        throw new UnsupportedOperationException("TODO: Tarea 3");
+        int count = -1; 
+        int bestShift = 0; 
+
+        if(n == 0){ return 0; }
+
+        if(fichas.length < n)
+        {
+            throw new IllegalArgumentException("Wrong input, fichas is longer in minimoRotaciones");
+        }
+
+        for(int k = 0; k < 4; k++)
+        {
+            
+            int newCount = 0; 
+
+            for(int i = 0; i < n; i ++)
+            {
+                int currentColumn = localizarEnFila(bitboard, fila, fichas[i]); 
+                int goalColumn = fichas[i] % 4; 
+
+                if((currentColumn + k)%4 == goalColumn)
+                {
+                    newCount++; 
+                }
+            }
+      
+            if(count < newCount)
+            {
+                count = newCount; 
+                bestShift = k;
+            }
+        }
+
+        return bestShift;
+
+        // throw new UnsupportedOperationException("TODO: Tarea 3");
     }
 
     /** Minimum rotations of the given column to align the homing pieces with their target row. */
     private static int minimoRotacionesColumna(int[] fichas, int n, int col, long bitboard) {
 
-        throw new UnsupportedOperationException("TODO: Tarea 3");
+        int count = -1; 
+        int bestShift = 0; 
+
+        if(n == 0){ return 0; }
+
+        if(fichas.length < n)
+        {
+            throw new IllegalArgumentException("Wrong input, fichas is longer in minimoRotaciones");
+        }
+
+        for(int k = 0; k < 4; k++)
+        {
+            
+            int newCount = 0; 
+
+            for(int i = 0; i < n; i ++)
+            {
+                int currentRow = localizarEnColumna(bitboard, fichas[i], col); 
+                int goalRow = fichas[i] / 4; 
+
+                if((currentRow + k)%4 == goalRow)
+                {
+                    newCount++; 
+                }
+            }
+      
+            if(count < newCount)
+            {
+                count = newCount; 
+                bestShift = k;
+            }
+        }
+
+        return bestShift;
+
+
+        // throw new UnsupportedOperationException("TODO: Tarea 3");
     }
 
     /** Column (0..3) where the game piece is located in the given row. */
