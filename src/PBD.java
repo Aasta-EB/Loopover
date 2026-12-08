@@ -257,7 +257,7 @@ public final class PBD {
         long rotated;
         if(derecha)
         {
-            long rowMaskRight = 0x0FFF0FFF0FFF00FFFL;
+            long rowMaskRight = 0x0FFF0FFF0FFF0FFFL;
             long wrapMaskRight = 0xF000F000F000F000L;
             rotated = ((e & rowMaskRight) << 4)|((e & wrapMaskRight) >>> 12);
         }
@@ -354,7 +354,7 @@ public final class PBD {
         {
            celda = localizarPieza(e, resto[i]);
            range = rangoLibre(celda) - Integer.bitCount(used & ((1 << celda) - 1));
-           idx += range * COEFS[i];
+           idx += range * coefs[i];
            used |= (1 << celda); 
         }
 

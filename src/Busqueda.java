@@ -98,6 +98,7 @@ public final class Busqueda {
         // TODO: implement the search loop
 
         Nodo newNode = new Nodo(estadoInicial);
+        newNode.fijarHeuristica(heuristica.applyAsInt(newNode.estado().bitboard()));
         asignarValor(newNode);
 
         Visitados visitedStates = new Visitados();

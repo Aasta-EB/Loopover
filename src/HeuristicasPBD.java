@@ -101,17 +101,6 @@ public final class HeuristicasPBD {
 
     /** max(pares, impares, patron L) — admisible. TODO: implementar. */
     public int valorMaximoConL(Estado estado) {
-        if(pares.valor(estado) < impares.valor(estado))
-        {
-            return Math.max(l.valor(estado), impares.valor(estado));
-        }
-        else if(l.valor(estado) < impares.valor(estado))
-        {
-            return Math.max(pares.valor(estado), impares.valor(estado));
-        }
-        else
-        {
-            throw new UnsupportedOperationException("TODO: Tarea 3 - valorMaximoConL");
-        }
+        return Math.max(Math.max(pares.valor(estado), impares.valor(estado)), l.valor(estado));
     }
 }
