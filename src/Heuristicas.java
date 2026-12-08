@@ -108,11 +108,10 @@ public final class Heuristicas {
         // TODO: calculate posFilas, posCols, ordFilas (costeOrdenFilas), and ordCols (costeOrdenColumnas)
         //       return Math.max(Math.max(posFilas, posCols), Math.max(ordFilas, ordCols))
         // STILL NEED TO FIGURE OUT posFilas and posCols ___________________________________________________________________________________________________________________
-        int posFilas = 0;
-        int posCols = 0; 
+        int posFilasColumnas = heuristicaManhattanAdmisible(bitboard);
         int ordFilas = costeOrdenFilas(bitboard);
         int ordCols = costeOrdenColumnas(bitboard); 
-        return Math.max(Math.max(posFilas, posCols), Math.max(ordFilas, ordCols));
+        return Math.max(posFilasColumnas, Math.max(ordFilas, ordCols));
 
         // throw new UnsupportedOperationException("TODO: Tarea 3 - heuristicaPermutaciones");
     }

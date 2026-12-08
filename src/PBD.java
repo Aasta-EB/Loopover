@@ -112,47 +112,76 @@ public final class PBD {
      */
     private PBD(byte[] completo, int[] piezas) throws IOException {
         // TODO: validate, sort, and calculate size, remainder, and coefficients
-        if(piezas.length >= 2 && piezas.length <= 10)
+        
+        
+        if(!(piezas.length >= 2) || !(piezas.length <= 10))
         { 
-            for(int i = 0; i < piezas.length; i++)
+            throw new IOException("Wrong strcuture of input in PBD constructor");
+        }
+       
+        for(int i = 0; i < piezas.length; i++)
+        {
+            if((piezas[i] < 0) || (piezas[i] > 15))
             {
-                if((piezas[i] < 0) || (piezas[i] > 15))
+                throw new IOException("Not correct value for piezas in PBD");
+            }
+            for(int j = i+1; j < piezas.length; j++)
+            {
+                if(piezas[i] == piezas[j])
                 {
                     throw new IOException("Not correct value for piezas in PBD");
                 }
-                for(int j = i+1; j < piezas.length; j++)
-                {
-                    if(piezas[i] == piezas[j])
-                    {
-                        throw new IOException("Not correct value for piezas in PBD");
-                    }
-                }
             }
+        }
 
             
-            int[] copyOfPiezas = Arrays.copyOf(piezas, piezas.length);
-            int[] sortedPiezas = new int[piezas.length];
-            sortedPiezas = Arrays.sort(sortedPiezas);
+        int[] copyOfPiezas = Arrays.copyOf(piezas, piezas.length);
+        Arrays.sort(copyOfPiezas);
 
-            this.piezas = sortedPiezas; 
-        }
-        else
+        this.piezas = copyOfPiezas; 
+
+        long tamano = 1;
+        int value = 15; 
+        for(int i = 0; i < piezas.length -1; i++)
         {
-            throw new IOException("Wrong strcuture of input in PBD constructor");
+            tamano *= value;
+            value--; 
         }
-
-        int tamanno = P(15, piezas.length - 1);
-        if(completo.length == 4 + TAMANNO)
+        if(!(completo.length == 4 + tamano))
         {
-
+            throw new IOException("Not correct length input in PBD constructor");
         }
-        /* 
-        this.datos
-        this.resto
-        this.coefs
-        this.minimo
-        */
-        throw new UnsupportedOperationException("TODO: Tarea 3 - PBD(byte[], int[])");
+
+        long header = 0; 
+
+        for(int i = 0; i < 4; i++)
+        {
+            header |= (long) (completo[i] & 0xFF) << (8 * i);
+        }
+
+        if(header != tamano)
+        {
+            throw new IOException("Wrong file use for this board");
+        }
+        
+        this.datos = Arrays.copyOfRange(completo, 4, completo.length);
+        this.resto = Arrays.copyOfRange(this.piezas, 1, this.piezas.length);
+        int coefs[] = new int[resto.length]; 
+        for(int i = 0; i < resto.length; i++)
+        {
+            int j = 14; 
+            int sum = 1; 
+            for(int k = 0; k < resto.length - 1 - i; k++)
+            {
+                sum *= (j-i); 
+                j--;
+            }
+            coefs[i] = sum;
+        }
+        this.coefs = coefs;
+        this.minimo = copyOfPiezas[0];
+        
+        // throw new UnsupportedOperationException("TODO: Tarea 3 - PBD(byte[], int[])");
     }
 
     // =========================================================================
@@ -224,31 +253,39 @@ public final class PBD {
 
     /** Rotates all rows one cell to the right (right=true) or to the left. */
     private static long rotarFila(long e, boolean derecha) {
-        
-        long rowMask = e << MASCARA_UNOS;
-        long wrapMask = e << MASCARA_TOPS;
-
 
         long rotated;
         if(derecha)
         {
-            rotated = ((extracted << BITS_POR_CASILLA) & rowMask)|((extracted >>> 12) & wrapMask);
+            long rowMaskRight = 0x0FFF0FFF0FFF00FFFL;
+            long wrapMaskRight = 0xF000F000F000F000L;
+            rotated = ((e & rowMaskRight) << 4)|((e & wrapMaskRight) >>> 12);
         }
         else
         {
-            rotated = ((extracted >>> BITS_POR_CASILLA) & rowMask)|((extracted << 12) & limitMask);
+            long rowMaskLeft = 0xFFF0FFF0FFF0FFF0L;
+            long wrapMaskLeft = 0x000F000F000F000FL;
+             rotated = ((e & rowMaskLeft) >>> 4)|((e & wrapMaskLeft) << 12);
         }
-
-        if(derecha)
-        {
-            e = 
-        }
-        throw new UnsupportedOperationException("TODO: Tarea 3 - rotarFila");
+   
+        return rotated; 
+        // throw new UnsupportedOperationException("TODO: Tarea 3 - rotarFila");
     }
 
     /** Rotates all columns one cell downward (down=true) or upward. */
     private static long rotarColumna(long e, boolean abajo) {
-        throw new UnsupportedOperationException("TODO: Tarea 3 - rotarColumna");
+        long rotated;
+        if(abajo)
+        {
+            rotated = Long.rotateLeft(e, 16);
+        }
+        else
+        {
+            rotated = Long.rotateRight(e, 16);
+        }
+   
+        return rotated; 
+        // throw new UnsupportedOperationException("TODO: Tarea 3 - rotarColumna");
     }
 
     // =========================================================================
