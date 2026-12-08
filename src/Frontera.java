@@ -117,26 +117,35 @@ public final class Frontera {
      */
     public Nodo eliminarPeorHojaNoRaiz() {
         
-        Iterator<Nodo> iter = heap.Iterator(); 
+        Iterator<Nodo> iter = heap.iterator(); 
             
-        int higestValor = 0; 
         Nodo worstNodo = null; 
         while(iter.hasNext())
         {
             Nodo next = iter.next();
             if(!next.tieneHijosVivos() && next.padre() != null)
             {
-                if(next.valor() > higestValor)
+                if(worstNodo == null)
                 {
-                    higestValor = next.valor();
-                    worstNodo = next;
+                    worstNodo = next; 
                 }
+                
+                if(next.valor() > worstNodo.valor())
+                {
+                    worstNodo = next;
+
+                }
+
             }
         }
-        
-        heap.remove(worstNodo);
+        if(worstNodo != null)
+        {
+            heap.remove(worstNodo);
+            return worstNodo;
+        }
 
-        return worstNodo;
+        return null; 
+
         // throw new UnsupportedOperationException("TODO: Tarea 3");
     }
 }

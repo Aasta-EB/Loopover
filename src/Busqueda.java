@@ -231,14 +231,21 @@ public final class Busqueda {
         }
         nodosEnArbol--; 
 
-        if(node.padre().valor() < node.valor() )
+        if(node.padre() != null)
         {
+            boolean improvesValue = node.padre().valor() > node.valor();
+            
             node.padre().respaldarMinimo(node.valor());
             node.padre().marcarHijoPodado(node.accion());
-            frontera.insertar(node.padre());
+            if(improvesValue && node.padre().tieneHijosPendientes() 
+            && !frontera.contiene(node.padre()))
+            {
+                
+                frontera.insertar(node.padre());
+            }
+            return true;
         }
-
-        return true;
+        return true; 
 
         // throw new UnsupportedOperationException("TODO: Tarea 3 - hacerSitio()");
     }

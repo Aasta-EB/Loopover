@@ -66,6 +66,8 @@ public final class HeuristicasPBD {
                 return estado -> Math.max(pares.valor(estado), impares.valor(estado)); 
             case PBD_8_SUMA: 
                 return estado -> pares.valor(estado) + impares.valor(estado);
+            case PBD_8_L: 
+                return estado -> Math.max(Math.max(pares.valor(estado), impares.valor(estado)), l.valor(estado));
             default: 
                 throw new UnsupportedOperationException("TODO: Tarea 3 - funcion(Tipo)");
 
