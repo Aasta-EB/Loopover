@@ -117,26 +117,23 @@ public final class Frontera {
      */
     public Nodo eliminarPeorHojaNoRaiz() {
         
-        Iterator<Nodo> iter = new iterator<>();
+        Iterator<Nodo> iter = heap.Iterator(); 
+            
         int higestValor = 0; 
-        Nodo worstNodo = new Nodo(); 
-        for(int i = 0; i < heap.size(); i++)
+        Nodo worstNodo = null; 
+        while(iter.hasNext())
         {
-            if(iter.hasNext())
+            Nodo next = iter.next();
+            if(!next.tieneHijosVivos() && next.padre() != null)
             {
-                if(heap.peekFirst().tieneHijosPendientes() && 
-                heap.peekFirst().tieneHijosPendientes() && heap.peekFirst().padre() != null)
+                if(next.valor() > higestValor)
                 {
-                    if(heap.peekFirst().valor() > higestValor)
-                    {
-                        higestValor = heap.peekFirst().valor();
-                        worstNodo = heap.peekFirst();
-                    }
+                    higestValor = next.valor();
+                    worstNodo = next;
                 }
             }
-
         }
-
+        
         heap.remove(worstNodo);
 
         return worstNodo;
